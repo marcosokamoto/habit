@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <meta name="description" content="HABIT — acompanhe seus hábitos e seu progresso diário.">
+    <title>HABIT 1.0 | Rastreador de Hábitos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="HABIT, início">
+                <span class="brand-symbol" aria-hidden="true">H</span>
+                <span>HABIT<span class="brand-version"> 1.0</span></span>
+            </a>
+
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Ativar tema claro"
+                aria-pressed="false"
+            >
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="intro" aria-labelledby="page-title">
+                <p class="eyebrow">CONSISTÊNCIA TODOS OS DIAS</p>
+                <h1 id="page-title">Seus hábitos,<br><span>seu progresso.</span></h1>
+                <p class="intro-description">
+                    Pequenas ações diárias constroem grandes resultados.
+                    Acompanhe o que você deseja transformar em hábito.
+                </p>
+            </section>
+
+            <section class="progress-card" aria-labelledby="progress-title">
+                <div class="progress-header">
+                    <div>
+                        <p class="section-label" id="progress-title">PROGRESSO DE HOJE</p>
+                        <p class="progress-date" id="current-date"></p>
+                    </div>
+                    <div class="progress-number" aria-live="polite">
+                        <span id="progress-value">0%</span>
+                    </div>
+                </div>
+
+                <div
+                    class="progress-track"
+                    id="progress-track"
+                    role="progressbar"
+                    aria-label="Progresso diário"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                >
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="progress-summary">
+                    <span><strong id="completed-count">0</strong> concluídos</span>
+                    <span><strong id="total-count">0</strong> hábitos no total</span>
+                </div>
+            </section>
+
+            <section class="habits-section" aria-labelledby="habits-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">SUA ROTINA</p>
+                        <h2 id="habits-title">Meus hábitos</h2>
+                    </div>
+                    <span class="habit-counter" id="habit-counter">0 hábitos</span>
+                </div>
+
+                <form class="add-form" id="habit-form">
+                    <label class="visually-hidden" for="habit-input">
+                        Nome do novo hábito
+                    </label>
+                    <input
+                        id="habit-input"
+                        name="habit"
+                        type="text"
+                        maxlength="60"
+                        placeholder="Ex.: Beber mais água"
+                        autocomplete="off"
+                        required
+                    >
+                    <button class="add-button" type="submit">
+                        <span aria-hidden="true">+</span>
+                        Adicionar
+                    </button>
+                </form>
+
+                <p class="form-feedback" id="form-feedback" role="status"></p>
+
+                <div class="habit-list" id="habit-list" aria-live="polite">
+                    <div class="empty-state" id="empty-state">
+                        <div class="empty-icon" aria-hidden="true">✦</div>
+                        <h3>Nenhum hábito por aqui</h3>
+                        <p>Adicione seu primeiro hábito e comece a acompanhar seu progresso.</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>HABIT 1.0 <span aria-hidden="true">·</span> Um dia de cada vez.</p>
+                <p>Seus dados permanecem apenas nesta sessão.</p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
